@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طقس - Weather</title>
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand" href="#">
+                    <i class="fas fa-cloud"></i>
+                    <span class="brand-text">
+                        <span class="brand-name" data-en="Weather" data-ar="طقس">طقس</span>
+                        <span class="brand-tagline" data-en="tagline goes here" data-ar="tagline goes here">tagline goes here</span>
+                    </span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"><i class="fas fa-bars"></i></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#" data-page="home" data-en="Home" data-ar="الرئيسية">الرئيسية</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-en="News" data-ar="الأخبار">الأخبار</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-en="Live cameras" data-ar="كاميرات مباشرة">كاميرات مباشرة</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-en="Photos" data-ar="الصور">الصور</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-page="contact" data-en="Contact" data-ar="اتصل بنا">اتصل بنا</a>
+                        </li>
+                        <li class="nav-item">
+                            <button class="btn btn-lang" id="langToggle" data-lang="ar">EN</button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" id="homePage">
+        <div class="hero-background"></div>
+        <div class="container">
+            <div class="search-section">
+                <div class="search-box">
+                    <input type="text" id="citySearch" class="form-control" placeholder="ابحث عن المدينة... / Find your location..." autocomplete="off">
+                    <button class="btn btn-search" id="searchBtn" data-en="Find" data-ar="بحث">بحث</button>
+                </div>
+            </div>
+
+            <div class="weather-cards" id="weatherCards">
+                <!-- Weather cards will be inserted here by JavaScript -->
+                <div class="loading-message" id="loadingMessage" data-en="Loading weather data..." data-ar="جاري تحميل بيانات الطقس...">
+                    جاري تحميل بيانات الطقس...
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Contact/Login Page -->
+    <main class="main-content contact-page" id="contactPage" style="display: none;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <nav aria-label="breadcrumb" class="breadcrumb-nav">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="#" data-page="home" data-en="Home" data-ar="الرئيسية">الرئيسية</a></li>
+                            <li class="breadcrumb-item active" data-en="Contact" data-ar="اتصل بنا">اتصل بنا</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong data-en="Company Name INC." data-ar="اسم الشركة">اسم الشركة</strong>
+                                <p data-en="2803 Avenue Street, Los Angeles" data-ar="شارع أفنيو 2803، لوس أنجلوس">شارع أفنيو 2803، لوس أنجلوس</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <p>+1 800 314 235</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <p>contact@companyname.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="contact-form">
+                        <h2 data-en="Contact us" data-ar="اتصل بنا">اتصل بنا</h2>
+                        <p class="contact-description" data-en="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua." data-ar="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.">
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                        </p>
+                        <form id="loginForm">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control" placeholder="اسمك... / Your name..." required>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="email" class="form-control" placeholder="البريد الإلكتروني... / Email Address..." required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control" placeholder="اسم الشركة... / Company name...">
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="url" class="form-control" placeholder="الموقع الإلكتروني... / Website...">
+                                </div>
+                            </div>
+                            <textarea class="form-control" rows="5" placeholder="الرسالة... / Message..."></textarea>
+                            <button type="submit" class="btn btn-submit" data-en="Send" data-ar="إرسال">إرسال</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="subscription-box">
+                        <input type="email" class="form-control" id="subscribeEmail" placeholder="أدخل بريدك الإلكتروني للاشتراك... / Enter your email to subscribe...">
+                        <button class="btn btn-subscribe" id="subscribeBtn" data-en="Subscribe" data-ar="اشتراك">اشتراك</button>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-google-plus-g"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <p class="copyright" data-en="Copyright 2014 Company name. Designed by Themezy. All rights reserved" data-ar="حقوق النشر 2014 اسم الشركة. تصميم Themezy. جميع الحقوق محفوظة">
+                        حقوق النشر 2014 اسم الشركة. تصميم Themezy. جميع الحقوق محفوظة
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
